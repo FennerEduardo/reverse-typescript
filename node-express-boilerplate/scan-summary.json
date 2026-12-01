@@ -1,0 +1,33 @@
+{
+  "ghkVersion": "3.3.1+d1d2196",
+  "repository": "https://github.com/hagopj13/node-express-boilerplate",
+  "commit": "179ae84efec61b14206d0305d941daed6c6d07f9",
+  "files": 60,
+  "truncated": false,
+  "stack": {
+    "language": "javascript",
+    "framework": "express"
+  },
+  "analyzers": [
+    {
+      "id": "persistence/constraints",
+      "maturity": "beta",
+      "evidence": 0
+    },
+    {
+      "id": "tests",
+      "maturity": "beta",
+      "evidence": 84
+    },
+    {
+      "id": "typescript/express",
+      "maturity": "stable",
+      "evidence": 27
+    }
+  ],
+  "counts": {
+    "authorization-rule": 13,
+    "http-endpoint": 14,
+    "test-case": 84
+  }
+}

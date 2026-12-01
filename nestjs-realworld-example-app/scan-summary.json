@@ -1,0 +1,37 @@
+{
+  "ghkVersion": "3.3.1+d1d2196",
+  "repository": "https://github.com/lujakob/nestjs-realworld-example-app",
+  "commit": "c1c2cc4e448b279ff083272df1ac50d20c3304fa",
+  "files": 42,
+  "truncated": false,
+  "stack": {
+    "language": "typescript",
+    "framework": "nestjs"
+  },
+  "analyzers": [
+    {
+      "id": "tests",
+      "maturity": "beta",
+      "evidence": 0
+    },
+    {
+      "id": "typescript/express",
+      "maturity": "stable",
+      "evidence": 0
+    },
+    {
+      "id": "typescript/nestjs",
+      "maturity": "stable",
+      "evidence": 122
+    }
+  ],
+  "counts": {
+    "error-condition": 7,
+    "http-endpoint": 21,
+    "input-contract": 5,
+    "repository-query": 41,
+    "service-call": 21,
+    "success-response": 21,
+    "validation-rule": 5
+  }
+}

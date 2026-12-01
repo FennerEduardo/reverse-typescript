@@ -1,0 +1,35 @@
+{
+  "ghkVersion": "3.3.1+d1d2196",
+  "repository": "https://github.com/gothinkster/node-express-realworld-example-app",
+  "commit": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+  "files": 56,
+  "truncated": false,
+  "stack": {
+    "language": "typescript",
+    "framework": "express"
+  },
+  "analyzers": [
+    {
+      "id": "persistence/constraints",
+      "maturity": "beta",
+      "evidence": 7
+    },
+    {
+      "id": "tests",
+      "maturity": "beta",
+      "evidence": 1
+    },
+    {
+      "id": "typescript/express",
+      "maturity": "stable",
+      "evidence": 41
+    }
+  ],
+  "counts": {
+    "authorization-rule": 17,
+    "http-endpoint": 20,
+    "persistence-constraint": 7,
+    "success-response": 4,
+    "test-case": 1
+  }
+}

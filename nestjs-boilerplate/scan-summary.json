@@ -1,0 +1,46 @@
+{
+  "ghkVersion": "3.3.1+d1d2196",
+  "repository": "https://github.com/brocoders/nestjs-boilerplate",
+  "commit": "9620f159eefe38f47747d02ab162852367c5472c",
+  "files": 215,
+  "truncated": false,
+  "stack": {
+    "language": "typescript",
+    "framework": "nestjs"
+  },
+  "analyzers": [
+    {
+      "id": "persistence/constraints",
+      "maturity": "beta",
+      "evidence": 1
+    },
+    {
+      "id": "tests",
+      "maturity": "beta",
+      "evidence": 63
+    },
+    {
+      "id": "typescript/express",
+      "maturity": "stable",
+      "evidence": 0
+    },
+    {
+      "id": "typescript/nestjs",
+      "maturity": "stable",
+      "evidence": 403
+    }
+  ],
+  "counts": {
+    "authorization-rule": 12,
+    "error-condition": 6,
+    "external-integration": 1,
+    "http-endpoint": 24,
+    "input-contract": 12,
+    "persistence-constraint": 1,
+    "repository-query": 15,
+    "service-call": 62,
+    "success-response": 24,
+    "test-case": 63,
+    "validation-rule": 62
+  }
+}
