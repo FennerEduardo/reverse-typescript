@@ -1,5 +1,5 @@
 {
-  "ghkVersion": "3.3.1+d1d2196",
+  "ghkVersion": "3.7.0+bf7e654",
   "repository": "https://github.com/hagopj13/node-express-boilerplate",
   "commit": "179ae84efec61b14206d0305d941daed6c6d07f9",
   "files": 60,
@@ -22,12 +22,16 @@
     {
       "id": "typescript/express",
       "maturity": "stable",
-      "evidence": 27
+      "evidence": 76
     }
   ],
   "counts": {
-    "authorization-rule": 13,
+    "authorization-rule": 11,
+    "error-condition": 1,
     "http-endpoint": 14,
-    "test-case": 84
+    "input-contract": 8,
+    "success-response": 8,
+    "test-case": 84,
+    "validation-rule": 34
   }
 }

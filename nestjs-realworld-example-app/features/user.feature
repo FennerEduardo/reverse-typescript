@@ -75,10 +75,10 @@ Feature: User
     Then the user is deleted
 
   # evidence: ev-420200f0f7 src/user/user.controller.ts:42
-  @command:LoginUser @confidence:inferred
-  Scenario: Login a user
+  @command:Login @confidence:inferred
+  Scenario: Log in
     # evidence: ev-0ce186adcb src/user/dto/login-user.dto.ts:3, ev-420200f0f7 src/user/user.controller.ts:42
-    When the user logins a user with
+    When the user logs in with
       | field    | rules    |
       | email    | required |
       | password | required |
@@ -86,10 +86,10 @@ Feature: User
     Then the user is logged in
 
   # evidence: ev-420200f0f7 src/user/user.controller.ts:42
-  @command:LoginUser @confidence:strong
-  Scenario Outline: Logining a user is rejected when a field is invalid
+  @command:Login @confidence:strong
+  Scenario Outline: Logging in is rejected when a field is invalid
     # evidence: ev-420200f0f7 src/user/user.controller.ts:42
-    When the user logins a user
+    When the user logs in
     # evidence: ev-3755cb1728 src/user/dto/login-user.dto.ts:8, ev-b2c4f155f7 src/user/dto/login-user.dto.ts:5
     Then the request is rejected because the <field> is <problem>
 
@@ -101,9 +101,9 @@ Feature: User
       | password | missing |
 
   # evidence: ev-420200f0f7 src/user/user.controller.ts:42
-  @command:LoginUser @confidence:inferred
-  Scenario: Logining a user fails when the result is an error
+  @command:Login @confidence:inferred
+  Scenario: Logging in fails when the result is an error
     # evidence: ev-420200f0f7 src/user/user.controller.ts:42
-    When the user logins a user
+    When the user logs in
     # evidence: ev-28e4b0f1a4 src/user/user.controller.ts:48
     Then the request fails as an error

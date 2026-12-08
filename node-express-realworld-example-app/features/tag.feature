@@ -5,6 +5,7 @@
 @aggregate:Tag
 Feature: Tag
   Operations found in the code: GET /api/tags.
+  References: Article.
 
   # evidence: ev-598d0c42ba src/app/routes/tag/tag.controller.ts:13
   @query:ListTags @confidence:strong

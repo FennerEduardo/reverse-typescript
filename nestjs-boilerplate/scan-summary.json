@@ -1,5 +1,5 @@
 {
-  "ghkVersion": "3.3.1+d1d2196",
+  "ghkVersion": "3.7.0+bf7e654",
   "repository": "https://github.com/brocoders/nestjs-boilerplate",
   "commit": "9620f159eefe38f47747d02ab162852367c5472c",
   "files": 215,
@@ -13,6 +13,11 @@
       "id": "persistence/constraints",
       "maturity": "beta",
       "evidence": 1
+    },
+    {
+      "id": "persistence/entities",
+      "maturity": "beta",
+      "evidence": 5
     },
     {
       "id": "tests",
@@ -32,6 +37,7 @@
   ],
   "counts": {
     "authorization-rule": 12,
+    "entity": 5,
     "error-condition": 6,
     "external-integration": 1,
     "http-endpoint": 24,

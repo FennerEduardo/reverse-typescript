@@ -8,10 +8,15 @@ Feature: RefreshToken
 
   # evidence: ev-32d2d61593 src/routes/v1/auth.route.js:12
   @command:RefreshTokens @confidence:strong
-  Scenario: An unauthenticated user cannot refresh a tokens
-    # evidence: ev-65b862244c src/routes/v1/auth.route.js:12
-    Given a user who is not signed in
+  Scenario Outline: Refreshing a tokens is rejected when a field is invalid
     # evidence: ev-32d2d61593 src/routes/v1/auth.route.js:12
     When the user refreshes a tokens
-    # evidence: ev-65b862244c src/routes/v1/auth.route.js:12
-    Then the request is denied as unauthorized
+    # evidence: ev-2545ef970f src/routes/v1/auth.route.js:12, ev-829ba75ad5 src/routes/v1/auth.route.js:12
+    Then the request is rejected because the <field> is <problem>
+
+    Examples:
+      | field         | problem    |
+      # evidence: ev-829ba75ad5 src/routes/v1/auth.route.js:12
+      | refresh token | missing    |
+      # evidence: ev-2545ef970f src/routes/v1/auth.route.js:12
+      | refresh token | not a text |

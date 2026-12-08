@@ -5,6 +5,7 @@
 @aggregate:Comment
 Feature: Comment
   Operations found in the code: GET /api/articles/{slug}/comments, POST /api/articles/{slug}/comments, DELETE /api/articles/{slug}/comments/{id}.
+  References: Article, User.
 
   # evidence: ev-6b1c2c68ce src/app/routes/article/article.controller.ts:149
   @query:ListComments @confidence:strong

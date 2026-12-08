@@ -7,9 +7,9 @@ Feature: User
   Operations found in the code: GET /users, POST /users, DELETE /users/{id}, GET /users/{id}, PATCH /users/{id}.
 
   # evidence: ev-b4ca550744 src/users/users.controller.ts:62
-  @query:ListUsers @confidence:strong
+  @query:ListUsers @confidence:confirmed
   Scenario: List the users
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-b4ca550744 src/users/users.controller.ts:62
     When the user lists the users
@@ -28,24 +28,24 @@ Feature: User
 
   # evidence: ev-b4ca550744 src/users/users.controller.ts:62
   @query:ListUsers @confidence:strong
-  Scenario: A user without the RoleEnum.admin role cannot list the users
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
-    Given a user without the "RoleEnum.admin" role
+  Scenario: A user without the admin role cannot list the users
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
+    Given a user without the "admin" role
     # evidence: ev-b4ca550744 src/users/users.controller.ts:62
     When the user lists the users
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
     Then the request is denied as forbidden
 
   # evidence: ev-14bed71199 src/users/users.controller.ts:50
-  @command:CreateUser @confidence:strong
+  @command:CreateUser @confidence:confirmed
   Scenario: Create a user
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-0939b77030 src/users/dto/create-user.dto.ts:19, ev-14bed71199 src/users/users.controller.ts:50
     When the user creates a user with
       | field     | rules           |
       | email     | required, email |
-      | password  | minLength       |
+      | password  | min 6           |
       | provider  | -               |
       | socialId  | -               |
       | firstName | required        |
@@ -59,7 +59,7 @@ Feature: User
   # evidence: ev-14bed71199 src/users/users.controller.ts:50
   @command:CreateUser @confidence:strong
   Scenario Outline: Creating a user is rejected when a field is invalid
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-14bed71199 src/users/users.controller.ts:50
     When the user creates a user
@@ -91,18 +91,18 @@ Feature: User
 
   # evidence: ev-14bed71199 src/users/users.controller.ts:50
   @command:CreateUser @confidence:strong
-  Scenario: A user without the RoleEnum.admin role cannot create a user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
-    Given a user without the "RoleEnum.admin" role
+  Scenario: A user without the admin role cannot create a user
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
+    Given a user without the "admin" role
     # evidence: ev-14bed71199 src/users/users.controller.ts:50
     When the user creates a user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
     Then the request is denied as forbidden
 
   # evidence: ev-14bed71199 src/users/users.controller.ts:50
   @command:CreateUser @confidence:strong
   Scenario: Creating a user is rejected when the input is invalid
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-14bed71199 src/users/users.controller.ts:50
     When the user creates a user
@@ -112,7 +112,7 @@ Feature: User
   # evidence: ev-45798ce100 src/users/users.controller.ts:129
   @command:DeleteUser @confidence:strong
   Scenario: Delete the user
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-45798ce100 src/users/users.controller.ts:129
     And an existing user
@@ -133,18 +133,18 @@ Feature: User
 
   # evidence: ev-45798ce100 src/users/users.controller.ts:129
   @command:DeleteUser @confidence:strong
-  Scenario: A user without the RoleEnum.admin role cannot delete the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
-    Given a user without the "RoleEnum.admin" role
+  Scenario: A user without the admin role cannot delete the user
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
+    Given a user without the "admin" role
     # evidence: ev-45798ce100 src/users/users.controller.ts:129
     When the user deletes the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
     Then the request is denied as forbidden
 
   # evidence: ev-6599ce15e5 src/users/users.controller.ts:92
   @query:GetUser @confidence:strong
   Scenario: Retrieve the user
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-6599ce15e5 src/users/users.controller.ts:92
     And an existing user
@@ -165,40 +165,40 @@ Feature: User
 
   # evidence: ev-6599ce15e5 src/users/users.controller.ts:92
   @query:GetUser @confidence:strong
-  Scenario: A user without the RoleEnum.admin role cannot retrieve the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
-    Given a user without the "RoleEnum.admin" role
+  Scenario: A user without the admin role cannot retrieve the user
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
+    Given a user without the "admin" role
     # evidence: ev-6599ce15e5 src/users/users.controller.ts:92
     When the user retrieves the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
     Then the request is denied as forbidden
 
   # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
-  @command:UpdateUser @confidence:strong
+  @command:UpdateUser @confidence:confirmed
   Scenario: Update the user
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
     And an existing user
     # evidence: ev-3c41d788d4 src/users/users.controller.ts:109, ev-e1ea42f002 src/users/dto/update-user.dto.ts:11
     When the user updates the user with
-      | field     | rules     |
-      | email     | email     |
-      | password  | minLength |
-      | provider  | -         |
-      | socialId  | -         |
-      | firstName | -         |
-      | lastName  | -         |
-      | photo     | -         |
-      | role      | -         |
-      | status    | -         |
+      | field     | rules |
+      | email     | email |
+      | password  | min 6 |
+      | provider  | -     |
+      | socialId  | -     |
+      | firstName | -     |
+      | lastName  | -     |
+      | photo     | -     |
+      | role      | -     |
+      | status    | -     |
     # evidence: ev-dbe38be075 src/users/users.controller.ts:109
     Then the user is updated
 
   # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
   @command:UpdateUser @confidence:strong
   Scenario Outline: Updating the user is rejected when a field is invalid
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
     When the user updates the user
@@ -224,18 +224,18 @@ Feature: User
 
   # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
   @command:UpdateUser @confidence:strong
-  Scenario: A user without the RoleEnum.admin role cannot update the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
-    Given a user without the "RoleEnum.admin" role
+  Scenario: A user without the admin role cannot update the user
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
+    Given a user without the "admin" role
     # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
     When the user updates the user
-    # evidence: ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-d8643c28a3 src/users/users.controller.ts:40
     Then the request is denied as forbidden
 
   # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
   @command:UpdateUser @confidence:strong
   Scenario: Updating the user is rejected when the input is invalid
-    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-f235500cb0 src/users/users.controller.ts:40
+    # evidence: ev-4723a2cc27 src/users/users.controller.ts:41, ev-d8643c28a3 src/users/users.controller.ts:40
     Given a signed-in user
     # evidence: ev-3c41d788d4 src/users/users.controller.ts:109
     When the user updates the user

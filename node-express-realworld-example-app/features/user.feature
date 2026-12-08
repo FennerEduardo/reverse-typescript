@@ -5,6 +5,7 @@
 @aggregate:User
 Feature: User
   Operations found in the code: GET /api/user, PUT /api/user, POST /api/users, POST /api/users/login.
+  References: Article, Comment.
 
   # evidence: ev-d7535d8641 src/app/routes/auth/auth.controller.ts:45
   @query:ViewUserPage @confidence:strong

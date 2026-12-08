@@ -7,7 +7,7 @@ Feature: Auth
   Operations found in the code: POST /auth/email/confirm, POST /auth/email/confirm/new, POST /auth/email/login, POST /auth/email/register, POST /auth/forgot/password, POST /auth/logout, DELETE /auth/me, GET /auth/me, PATCH /auth/me, POST /auth/refresh, POST /auth/reset/password.
 
   # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
-  @command:ConfirmEmail @confidence:strong
+  @command:ConfirmEmail @confidence:inferred
   Scenario: Confirm an email
     # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57, ev-8248d1f669 src/auth/dto/auth-confirm-email.dto.ts:4
     When the user confirms an email with
@@ -17,7 +17,7 @@ Feature: Auth
     Then the email is confirmed
 
   # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
-  @command:ConfirmEmail @confidence:strong
+  @command:ConfirmEmail @confidence:inferred
   Scenario: Confirming an email is rejected when hash is missing
     # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
     When the user confirms an email
@@ -25,7 +25,7 @@ Feature: Auth
     Then the request is rejected because the hash is missing
 
   # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
-  @command:ConfirmEmail @confidence:strong
+  @command:ConfirmEmail @confidence:inferred
   Scenario: Confirming an email fails when the email does not exist
     # evidence: ev-80e7445fc8 src/auth/auth.service.ts:259
     Given an email that does not exist
@@ -35,7 +35,7 @@ Feature: Auth
     Then the request fails as not found
 
   # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
-  @command:ConfirmEmail @confidence:strong
+  @command:ConfirmEmail @confidence:inferred
   Scenario: Confirming an email is rejected when the input is invalid
     # evidence: ev-2fe23a757a src/auth/auth.controller.ts:57
     When the user confirms an email
@@ -43,7 +43,7 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
-  @command:ConfirmNewEmail @confidence:strong
+  @command:ConfirmNewEmail @confidence:inferred
   Scenario: Confirm a new email
     # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65, ev-8248d1f669 src/auth/dto/auth-confirm-email.dto.ts:4
     When the user confirms a new email with
@@ -53,7 +53,7 @@ Feature: Auth
     Then the new email is confirmed
 
   # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
-  @command:ConfirmNewEmail @confidence:strong
+  @command:ConfirmNewEmail @confidence:inferred
   Scenario: Confirming a new email is rejected when hash is missing
     # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
     When the user confirms a new email
@@ -61,7 +61,7 @@ Feature: Auth
     Then the request is rejected because the hash is missing
 
   # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
-  @command:ConfirmNewEmail @confidence:strong
+  @command:ConfirmNewEmail @confidence:inferred
   Scenario: Confirming a new email fails when the new email does not exist
     # evidence: ev-6e2fcf9361 src/auth/auth.service.ts:304
     Given a new email that does not exist
@@ -71,7 +71,7 @@ Feature: Auth
     Then the request fails as not found
 
   # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
-  @command:ConfirmNewEmail @confidence:strong
+  @command:ConfirmNewEmail @confidence:inferred
   Scenario: Confirming a new email is rejected when the input is invalid
     # evidence: ev-7e8e324565 src/auth/auth.controller.ts:65
     When the user confirms a new email
@@ -79,21 +79,21 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-  @command:LoginAuth @confidence:strong
-  Scenario: Login an auth
+  @command:Login @confidence:inferred
+  Scenario: Log in
     # evidence: ev-6208ecea75 src/auth/dto/auth-email-login.dto.ts:6, ev-8c9ba9e69a src/auth/auth.controller.ts:39
-    When the user logins an auth with
+    When the user logs in with
       | field    | rules           |
       | email    | email, required |
       | password | required        |
     # evidence: ev-2d1d2707cd src/auth/auth.controller.ts:39
-    Then the auth is logged in
+    Then the user is logged in
 
   # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-  @command:LoginAuth @confidence:strong
-  Scenario Outline: Logining an auth is rejected when a field is invalid
+  @command:Login @confidence:inferred
+  Scenario Outline: Logging in is rejected when a field is invalid
     # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-    When the user logins an auth
+    When the user logs in
     # evidence: ev-29e87eaeb1 src/auth/dto/auth-email-login.dto.ts:10, ev-8dc4d0133a src/auth/dto/auth-email-login.dto.ts:9, ev-bb0f0b41c6 src/auth/dto/auth-email-login.dto.ts:14
     Then the request is rejected because the <field> is <problem>
 
@@ -107,20 +107,20 @@ Feature: Auth
       | password | missing           |
 
   # evidence: ev-16a42be91f src/auth/auth.controller.ts:51
-  @command:RegisterAuth @confidence:strong
+  @command:RegisterAuth @confidence:inferred
   Scenario: Register an auth
     # evidence: ev-16a42be91f src/auth/auth.controller.ts:51, ev-93e8a98092 src/auth/dto/auth-register-login.dto.ts:6
     When the user registers an auth with
-      | field     | rules     |
-      | email     | email     |
-      | password  | minLength |
-      | firstName | required  |
-      | lastName  | required  |
+      | field     | rules    |
+      | email     | email    |
+      | password  | min 6    |
+      | firstName | required |
+      | lastName  | required |
     # evidence: ev-e8753cecc8 src/auth/auth.controller.ts:51
     Then the auth is registered
 
   # evidence: ev-16a42be91f src/auth/auth.controller.ts:51
-  @command:RegisterAuth @confidence:strong
+  @command:RegisterAuth @confidence:inferred
   Scenario Outline: Registering an auth is rejected when a field is invalid
     # evidence: ev-16a42be91f src/auth/auth.controller.ts:51
     When the user registers an auth
@@ -139,7 +139,7 @@ Feature: Auth
       | password   | not long enough (at least 6) |
 
   # evidence: ev-16a42be91f src/auth/auth.controller.ts:51
-  @command:RegisterAuth @confidence:strong
+  @command:RegisterAuth @confidence:inferred
   Scenario: Registering an auth is rejected when the input is invalid
     # evidence: ev-16a42be91f src/auth/auth.controller.ts:51
     When the user registers an auth
@@ -147,7 +147,7 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73
-  @command:CreateAuth @confidence:strong
+  @command:CreateAuth @confidence:inferred
   Scenario: Create an auth
     # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73, ev-f6d37634d4 src/auth/dto/auth-forgot-password.dto.ts:6
     When the user creates an auth with
@@ -157,7 +157,7 @@ Feature: Auth
     Then the auth is created
 
   # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73
-  @command:CreateAuth @confidence:strong
+  @command:CreateAuth @confidence:inferred
   Scenario: Creating an auth is rejected when email is not a valid email
     # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73
     When the user creates an auth
@@ -165,7 +165,7 @@ Feature: Auth
     Then the request is rejected because the email is not a valid email
 
   # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73
-  @command:CreateAuth @confidence:strong
+  @command:CreateAuth @confidence:inferred
   Scenario: Creating an auth is rejected when the input is invalid
     # evidence: ev-1d14f01ec1 src/auth/auth.controller.ts:73
     When the user creates an auth
@@ -173,27 +173,27 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-2d8bf7c4ce src/auth/auth.controller.ts:125
-  @command:LogoutAuth @confidence:strong
-  Scenario: Logout an auth
+  @command:Logout @confidence:strong
+  Scenario: Log out
     # evidence: ev-39691450ca src/auth/auth.controller.ts:127
     Given a signed-in user
     # evidence: ev-2d8bf7c4ce src/auth/auth.controller.ts:125
-    When the user logouts an auth
+    When the user logs out
     # evidence: ev-c8a81d84a9 src/auth/auth.controller.ts:125
-    Then the auth is logged out
+    Then the user is logged out
 
   # evidence: ev-2d8bf7c4ce src/auth/auth.controller.ts:125
-  @command:LogoutAuth @confidence:strong
-  Scenario: An unauthenticated user cannot logout an auth
+  @command:Logout @confidence:strong
+  Scenario: An unauthenticated user cannot log out
     # evidence: ev-39691450ca src/auth/auth.controller.ts:127
     Given a user who is not signed in
     # evidence: ev-2d8bf7c4ce src/auth/auth.controller.ts:125
-    When the user logouts an auth
+    When the user logs out
     # evidence: ev-39691450ca src/auth/auth.controller.ts:127
     Then the request is denied as unauthorized
 
   # evidence: ev-e82b8b54d0 src/auth/auth.controller.ts:154
-  @command:DeleteAuth @confidence:strong
+  @command:DeleteAuth @confidence:confirmed
   Scenario: Delete an auth
     # evidence: ev-94f1d80b59 src/auth/auth.controller.ts:156
     Given a signed-in user
@@ -213,7 +213,7 @@ Feature: Auth
     Then the request is denied as unauthorized
 
   # evidence: ev-d6ab5b0982 src/auth/auth.controller.ts:90
-  @query:ListAuths @confidence:strong
+  @query:ListAuths @confidence:confirmed
   Scenario: List the auths
     # evidence: ev-7b0a58d2af src/auth/auth.controller.ts:95
     Given a signed-in user
@@ -233,19 +233,19 @@ Feature: Auth
     Then the request is denied as unauthorized
 
   # evidence: ev-6b91017075 src/auth/auth.controller.ts:137
-  @command:UpdateAuth @confidence:strong
+  @command:UpdateAuth @confidence:confirmed
   Scenario: Update an auth
     # evidence: ev-6a64649ae4 src/auth/auth.controller.ts:142
     Given a signed-in user
     # evidence: ev-4be2ee2131 src/auth/dto/auth-update.dto.ts:7, ev-6b91017075 src/auth/auth.controller.ts:137
     When the user updates an auth with
-      | field       | rules               |
-      | photo       | -                   |
-      | firstName   | required            |
-      | lastName    | required            |
-      | email       | required, email     |
-      | password    | required, minLength |
-      | oldPassword | required            |
+      | field       | rules           |
+      | photo       | -               |
+      | firstName   | required        |
+      | lastName    | required        |
+      | email       | required, email |
+      | password    | required, min 6 |
+      | oldPassword | required        |
     # evidence: ev-24dea948c1 src/auth/auth.controller.ts:137
     Then the auth is updated
 
@@ -297,7 +297,7 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-e4a2fc96d3 src/auth/auth.controller.ts:106
-  @command:RefreshAuth @confidence:strong
+  @command:RefreshAuth @confidence:confirmed
   Scenario: Refresh an auth
     # evidence: ev-07494de54f src/auth/auth.service.ts:536, ev-799587ea67 src/auth/auth.service.ts:542, ev-98f4adb03a src/auth/auth.controller.ts:114
     Given a signed-in user
@@ -317,7 +317,7 @@ Feature: Auth
     Then the request is denied as unauthorized
 
   # evidence: ev-ef70b80976 src/auth/auth.controller.ts:81
-  @command:ResetPassword @confidence:strong
+  @command:ResetPassword @confidence:inferred
   Scenario: Reset a password
     # evidence: ev-c3d3fe26a6 src/auth/dto/auth-reset-password.dto.ts:4, ev-ef70b80976 src/auth/auth.controller.ts:81
     When the user resets a password with
@@ -325,10 +325,10 @@ Feature: Auth
       | password | required |
       | hash     | required |
     # evidence: ev-78cb65ed5f src/auth/auth.controller.ts:81
-    Then the password is reseted
+    Then the password is reset
 
   # evidence: ev-ef70b80976 src/auth/auth.controller.ts:81
-  @command:ResetPassword @confidence:strong
+  @command:ResetPassword @confidence:inferred
   Scenario Outline: Reseting a password is rejected when a field is invalid
     # evidence: ev-ef70b80976 src/auth/auth.controller.ts:81
     When the user resets a password
@@ -343,7 +343,7 @@ Feature: Auth
       | password | missing |
 
   # evidence: ev-ef70b80976 src/auth/auth.controller.ts:81
-  @command:ResetPassword @confidence:strong
+  @command:ResetPassword @confidence:inferred
   Scenario: Reseting a password is rejected when the input is invalid
     # evidence: ev-ef70b80976 src/auth/auth.controller.ts:81
     When the user resets a password

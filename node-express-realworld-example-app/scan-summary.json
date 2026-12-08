@@ -1,5 +1,5 @@
 {
-  "ghkVersion": "3.3.1+d1d2196",
+  "ghkVersion": "3.7.0+bf7e654",
   "repository": "https://github.com/gothinkster/node-express-realworld-example-app",
   "commit": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
   "files": 56,
@@ -15,6 +15,11 @@
       "evidence": 7
     },
     {
+      "id": "persistence/entities",
+      "maturity": "beta",
+      "evidence": 4
+    },
+    {
       "id": "tests",
       "maturity": "beta",
       "evidence": 1
@@ -27,6 +32,7 @@
   ],
   "counts": {
     "authorization-rule": 17,
+    "entity": 4,
     "http-endpoint": 20,
     "persistence-constraint": 7,
     "success-response": 4,

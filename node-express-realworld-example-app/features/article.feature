@@ -5,6 +5,7 @@
 @aggregate:Article
 Feature: Article
   Operations found in the code: GET /api/articles, POST /api/articles, DELETE /api/articles/{slug}, GET /api/articles/{slug}, PUT /api/articles/{slug}, DELETE /api/articles/{slug}/favorite, POST /api/articles/{slug}/favorite, GET /api/articles/feed.
+  References: Comment, Tag, User.
 
   # evidence: ev-0682f8fba9 src/app/routes/article/article.controller.ts:30
   @query:ListArticles @confidence:strong

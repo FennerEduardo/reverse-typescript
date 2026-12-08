@@ -1,6 +1,6 @@
 # nestjs-boilerplate
 
-What `ghk reverse` 3.3.1+d1d2196 proposes for [brocoders/nestjs-boilerplate](https://github.com/brocoders/nestjs-boilerplate/tree/9620f159eefe38f47747d02ab162852367c5472c), an application gherkin-ai did not write. The code is not copied here (license: MIT); everything below is the output of `reverse scan` and `reverse propose` at commit `9620f159eefe`.
+What `ghk reverse` 3.7.0+bf7e654 proposes for [brocoders/nestjs-boilerplate](https://github.com/brocoders/nestjs-boilerplate/tree/9620f159eefe38f47747d02ab162852367c5472c), an application gherkin-ai did not write. The code is not copied here (license: MIT); everything below is the output of `reverse scan` and `reverse propose` at commit `9620f159eefe`.
 
 | | |
 |---|---|
