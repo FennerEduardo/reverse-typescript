@@ -1,6 +1,6 @@
 # nestjs-realworld-example-app
 
-What `ghk reverse` 3.7.0+bf7e654 proposes for [lujakob/nestjs-realworld-example-app](https://github.com/lujakob/nestjs-realworld-example-app/tree/c1c2cc4e448b279ff083272df1ac50d20c3304fa), an application gherkin-ai did not write. The code is not copied here (license: ISC (package.json)); everything below is the output of `reverse scan` and `reverse propose` at commit `c1c2cc4e448b`.
+What `ghk reverse` 3.8.0+34e54b6 proposes for [lujakob/nestjs-realworld-example-app](https://github.com/lujakob/nestjs-realworld-example-app/tree/c1c2cc4e448b279ff083272df1ac50d20c3304fa), an application gherkin-ai did not write. The code is not copied here (license: ISC (package.json)); everything below is the output of `reverse scan` and `reverse propose` at commit `c1c2cc4e448b`.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ What `ghk reverse` 3.7.0+bf7e654 proposes for [lujakob/nestjs-realworld-example-
 | [app.feature](features/app.feature) | 0 | 1 | 1 | 94 |
 | [article.feature](features/article.feature) | 5 | 3 | 8 | 94 |
 | [comment.feature](features/comment.feature) | 2 | 1 | 3 | 94 |
-| [profile.feature](features/profile.feature) | 2 | 1 | 7 | 99 |
+| [profile.feature](features/profile.feature) | 2 | 1 | 7 | 94 |
 | [tag.feature](features/tag.feature) | 0 | 1 | 1 | 94 |
 | [user.feature](features/user.feature) | 4 | 1 | 9 | 99 |
 
@@ -40,5 +40,5 @@ git clone https://github.com/lujakob/nestjs-realworld-example-app
 git -C nestjs-realworld-example-app checkout c1c2cc4e448b279ff083272df1ac50d20c3304fa
 cd nestjs-realworld-example-app
 ghk reverse scan
-ghk reverse propose        # writes .ghe/reverse/proposals/
+ghk reverse propose        # writes .ghk/reverse/proposals/
 ```

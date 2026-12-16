@@ -1,6 +1,6 @@
 # reverse-typescript
 
-Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/gherkin-ai) (`3.7.0`) on **TypeScript (Express & NestJS)**.
+Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/gherkin-ai) (`3.8.0`) on **TypeScript (Express & NestJS)**.
 
 - **Analyzers:** `typescript/express` (stable), `typescript/nestjs` (stable)
 - **Availability:** Core analyzers included in `gherkin-ai` (Apache-2.0).
@@ -18,7 +18,7 @@ Reverse-engineering evidence for [gherkin-ai](https://github.com/FennerEduardo/g
 ## Reproduce
 
 ```bash
-npm install -g gherkin-ai@3.7.0
+npm install -g gherkin-ai@3.8.0
 git clone <upstream-repository> && cd <repo> && git checkout <pinned-commit>
 ghk reverse scan && ghk reverse propose
 ```

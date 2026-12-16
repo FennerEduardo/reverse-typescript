@@ -79,21 +79,21 @@ Feature: Auth
     Then the request is rejected as invalid
 
   # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-  @command:Login @confidence:inferred
-  Scenario: Log in
+  @command:LoginAuth @confidence:inferred
+  Scenario: Log in an auth
     # evidence: ev-6208ecea75 src/auth/dto/auth-email-login.dto.ts:6, ev-8c9ba9e69a src/auth/auth.controller.ts:39
-    When the user logs in with
+    When the user logs in an auth with
       | field    | rules           |
       | email    | email, required |
       | password | required        |
     # evidence: ev-2d1d2707cd src/auth/auth.controller.ts:39
-    Then the user is logged in
+    Then the auth is logged in
 
   # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-  @command:Login @confidence:inferred
-  Scenario Outline: Logging in is rejected when a field is invalid
+  @command:LoginAuth @confidence:inferred
+  Scenario Outline: Logging in an auth is rejected when a field is invalid
     # evidence: ev-8c9ba9e69a src/auth/auth.controller.ts:39
-    When the user logs in
+    When the user logs in an auth
     # evidence: ev-29e87eaeb1 src/auth/dto/auth-email-login.dto.ts:10, ev-8dc4d0133a src/auth/dto/auth-email-login.dto.ts:9, ev-bb0f0b41c6 src/auth/dto/auth-email-login.dto.ts:14
     Then the request is rejected because the <field> is <problem>
 
