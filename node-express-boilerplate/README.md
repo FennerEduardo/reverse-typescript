@@ -1,6 +1,6 @@
 # node-express-boilerplate
 
-What `ghk reverse` 3.8.0+34e54b6 proposes for [hagopj13/node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate/tree/179ae84efec61b14206d0305d941daed6c6d07f9), an application gherkin-ai did not write. The code is not copied here (license: MIT); everything below is the output of `reverse scan` and `reverse propose` at commit `179ae84efec6`.
+What `ghk reverse` 3.8.0+c25e3d8 proposes for [hagopj13/node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate/tree/179ae84efec61b14206d0305d941daed6c6d07f9), an application gherkin-ai did not write. The code is not copied here (license: MIT); everything below is the output of `reverse scan` and `reverse propose` at commit `179ae84efec6`.
 
 | | |
 |---|---|

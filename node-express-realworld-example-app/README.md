@@ -1,6 +1,6 @@
 # node-express-realworld-example-app
 
-What `ghk reverse` 3.8.0+34e54b6 proposes for [gothinkster/node-express-realworld-example-app](https://github.com/gothinkster/node-express-realworld-example-app/tree/30b68e1e881462b2f4164ea09ab4c4f5699c7b0b), an application gherkin-ai did not write. The code is not copied here (license: MIT (package.json)); everything below is the output of `reverse scan` and `reverse propose` at commit `30b68e1e8814`.
+What `ghk reverse` 3.8.0+c25e3d8 proposes for [gothinkster/node-express-realworld-example-app](https://github.com/gothinkster/node-express-realworld-example-app/tree/30b68e1e881462b2f4164ea09ab4c4f5699c7b0b), an application gherkin-ai did not write. The code is not copied here (license: MIT (package.json)); everything below is the output of `reverse scan` and `reverse propose` at commit `30b68e1e8814`.
 
 | | |
 |---|---|
